@@ -579,6 +579,38 @@ details[open] > .ex-edit__summary::after {
   border: 1px solid var(--border);
 }
 
+.placement__image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: #141414;
+  border: 1px solid var(--border);
+}
+
+.media-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.media-switch__btn {
+  min-height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+.media-switch__btn[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
 .placement__nodiagram {
   font-size: var(--fs-sm);
 }

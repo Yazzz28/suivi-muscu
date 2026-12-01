@@ -10,7 +10,7 @@ HTML5 / CSS3 / JavaScript Vanilla (ES Modules natifs), sans framework ni build, 
 - Séance active : chrono global (pause / reprise), validation série par série, poids et reps pré-remplis avec la dernière séance, exercice sautable.
 - Timer de récupération automatique avec −15 s, +15 s, Passer et choix rapide 1'00 / 1'30 / 2'00, bip (Web Audio) + vibration.
 - Écran maintenu allumé pendant la séance (Screen Wake Lock API).
-- Aide au placement : schéma SVG, muscles ciblés et consignes pour chaque exercice.
+- Aide au placement : illustration détaillée, schéma SVG, muscles ciblés et consignes pour chaque exercice.
 - Historique : durée, volume, détail par exercice, records.
 - Programme modifiable, ajout d'exercices, export / import JSON.
 

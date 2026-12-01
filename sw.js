@@ -6,7 +6,7 @@
  * Pensez à incrémenter CACHE_VERSION à chaque déploiement modifiant un fichier.
  */
 
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const CACHE_NAME = `suivi-muscu-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -38,6 +38,13 @@ const PRECACHE = [
   './assets/diagrams/pompes-poignees.svg',
   './assets/diagrams/kettlebell-swing.svg',
   './assets/diagrams/releves-genoux.svg',
+  // Illustrations
+  './assets/illustrations/fentes-bulgares.webp',
+  './assets/illustrations/developpe-militaire.webp',
+  './assets/illustrations/tirage-bucheron.webp',
+  './assets/illustrations/pompes-poignees.webp',
+  './assets/illustrations/kettlebell-swing.webp',
+  './assets/illustrations/releves-genoux.webp',
   // Icônes
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',

@@ -11,6 +11,7 @@ import * as store from '../state/store.js';
 import { restTimer, sessionElapsedMs, formatDuration } from '../services/timer.js';
 import { unlockAudio } from '../services/audio.js';
 import { acquireWakeLock, releaseWakeLock } from '../services/wakeLock.js';
+import { getDefaultMedia } from '../config/defaultProgram.js';
 import { escapeHtml, formatWeight, formatReps, formatRest, formatVolume, confirmDialog, toast } from './dom.js';
 
 const WEIGHT_STEP = 1;
@@ -18,6 +19,9 @@ const REPS_STEP = 1;
 
 /** Ids des exercices dont l'accordéon « Placement » est ouvert (conservé entre rendus). */
 const openPlacements = new Set();
+
+/** Visuel choisi par exercice dans l'accordéon : 'image' (illustration) ou 'diagram' (schéma). */
+const mediaViews = new Map();
 
 let root = null;
 
@@ -226,18 +230,35 @@ function stepper(field, value, exIdx, setIdx, label) {
     </div>`;
 }
 
-/** Accordéon « Placement & Conseils » (schéma + muscles + consignes). */
+/** Accordéon « Placement & Conseils » (illustration / schéma + muscles + consignes). */
 function renderPlacement(ex) {
   const id = ex.id || ex.exerciseId;
   const muscles = ex.muscles || [];
   const placement = ex.placement || [];
+  const defaults = getDefaultMedia(id);
+  const image = ex.image ?? defaults.image;
+  const diagram = ex.diagram ?? defaults.diagram;
+  const view = image && diagram ? (mediaViews.get(id) || 'image') : image ? 'image' : 'diagram';
+  const name = escapeHtml(ex.name);
+
+  let media = '<p class="placement__nodiagram muted">Pas de visuel pour cet exercice.</p>';
+  if (view === 'image' && image) {
+    media = `<img class="placement__image" src="${escapeHtml(image)}" alt="Illustration : ${name}" loading="lazy" width="960" height="717">`;
+  } else if (diagram) {
+    media = `<img class="placement__diagram" src="${escapeHtml(diagram)}" alt="Schéma de placement : ${name}" loading="lazy" width="320" height="220">`;
+  }
+  const switcher = image && diagram ? `
+        <div class="media-switch" role="group" aria-label="Type de visuel">
+          <button class="media-switch__btn" data-action="media" data-id="${escapeHtml(id)}" data-view="image" aria-pressed="${view === 'image'}">Illustration</button>
+          <button class="media-switch__btn" data-action="media" data-id="${escapeHtml(id)}" data-view="diagram" aria-pressed="${view === 'diagram'}">Schéma</button>
+        </div>` : '';
+
   return `
     <details class="placement" data-placement="${escapeHtml(id)}" ${openPlacements.has(id) ? 'open' : ''}>
       <summary class="placement__summary">Placement &amp; Conseils</summary>
       <div class="placement__body">
-        ${ex.diagram
-          ? `<img class="placement__diagram" src="${escapeHtml(ex.diagram)}" alt="Schéma de placement : ${escapeHtml(ex.name)}" loading="lazy" width="320" height="220">`
-          : '<p class="placement__nodiagram muted">Pas de schéma pour cet exercice.</p>'}
+        ${switcher}
+        ${media}
         ${muscles.length ? `<div class="chips">${muscles.map((m) => `<span class="chip">${escapeHtml(m)}</span>`).join('')}</div>` : ''}
         ${placement.length ? `<ul class="tips">${placement.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ul>` : ''}
       </div>
@@ -346,6 +367,12 @@ async function onClick(event) {
     case 'skip':
       store.toggleSkip(exIdx);
       break;
+    case 'media': {
+      mediaViews.set(btn.dataset.id, btn.dataset.view);
+      const cardSlot = btn.closest('[data-card]');
+      if (cardSlot) renderCard(Number(cardSlot.dataset.card));
+      break;
+    }
     default:
       break;
   }

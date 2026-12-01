@@ -31,6 +31,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'Genou avant aligné avec le pied.',
     ],
     diagram: './assets/diagrams/fentes-bulgares.svg',
+    image: './assets/illustrations/fentes-bulgares.webp',
   },
   {
     id: 'developpe-militaire',
@@ -50,6 +51,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'Poussée verticale complète, bras tendus au-dessus de la tête.',
     ],
     diagram: './assets/diagrams/developpe-militaire.svg',
+    image: './assets/illustrations/developpe-militaire.webp',
   },
   {
     id: 'tirage-bucheron',
@@ -70,6 +72,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'Serrer l’omoplate en haut du mouvement.',
     ],
     diagram: './assets/diagrams/tirage-bucheron.svg',
+    image: './assets/illustrations/tirage-bucheron.webp',
   },
   {
     id: 'pompes-poignees',
@@ -89,6 +92,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'Amplitude complète, 1 s de contrôle en bas.',
     ],
     diagram: './assets/diagrams/pompes-poignees.svg',
+    image: './assets/illustrations/pompes-poignees.webp',
   },
   {
     id: 'kettlebell-swing',
@@ -109,6 +113,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'L’impulsion vient uniquement de la contraction sèche des fessiers.',
     ],
     diagram: './assets/diagrams/kettlebell-swing.svg',
+    image: './assets/illustrations/kettlebell-swing.webp',
   },
   {
     id: 'releves-genoux',
@@ -128,6 +133,7 @@ export const DEFAULT_EXERCISES = Object.freeze([
       'Ne pas balancer le corps.',
     ],
     diagram: './assets/diagrams/releves-genoux.svg',
+    image: './assets/illustrations/releves-genoux.webp',
   },
 ]);
 
@@ -144,4 +150,15 @@ export function createDefaultProgram() {
     warmup: DEFAULT_WARMUP,
     exercises: DEFAULT_EXERCISES,
   });
+}
+
+/**
+ * Visuels par défaut d'un exercice (illustration + schéma), retrouvés par id.
+ * Permet d'afficher les visuels même si le programme sauvegardé est plus ancien.
+ * @param {string} id
+ * @returns {{image:string|null, diagram:string|null}}
+ */
+export function getDefaultMedia(id) {
+  const ex = DEFAULT_EXERCISES.find((e) => e.id === id);
+  return { image: ex?.image ?? null, diagram: ex?.diagram ?? null };
 }
