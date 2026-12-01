@@ -81,10 +81,11 @@ function render(container) {
       <div class="reminders__calendar">
         <p><strong>Alerte garantie, même app fermée</strong></p>
         <p class="muted">Le réveil de l’app sonne quand elle est ouverte, ou dès que tu la rouvres (jusqu’à 30 min de retard). Pour être prévenu à coup sûr, ajoute aussi tes créneaux à l’agenda du téléphone.</p>
-        <div class="btn-row">
+        <div class="calendar-choices">
+          <button class="btn btn--ghost btn--block" data-rem-action="ics">📥 Samsung Agenda · iPhone (.ics)</button>
+          <p class="muted calendar-choices__hint">Télécharge un fichier agenda (.ics). Sur Samsung : ouvre-le depuis la notification de téléchargement, choisis « Agenda Samsung » puis « Enregistrer ». Sur iPhone : « Tout ajouter ».</p>
           ${reminders.rules.filter((r) => r.enabled && r.days.length).map((r) => `
-            <a class="btn btn--small btn--ghost" href="${escapeHtml(googleCalendarUrl(r))}" target="_blank" rel="noopener">📅 Google Agenda · ${escapeHtml(shortDays(r))}</a>`).join('')}
-          <button class="btn btn--small btn--ghost" data-rem-action="ics">📥 Fichier agenda (.ics) · iPhone</button>
+            <a class="btn btn--ghost btn--block" href="${escapeHtml(googleCalendarUrl(r))}" target="_blank" rel="noopener">📅 Google Agenda · ${escapeHtml(shortDays(r))}</a>`).join('')}
         </div>
       </div>
     </section>`;

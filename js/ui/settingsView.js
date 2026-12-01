@@ -9,11 +9,18 @@ import { beep, vibrate, unlockAudio } from '../services/audio.js';
 import { isWakeLockSupported } from '../services/wakeLock.js';
 import { escapeHtml, formatWeight, formatReps, formatRest, confirmDialog, toast } from './dom.js';
 import { mountRemindersSettings } from './remindersSettings.js';
+import { APP_VERSION, CHANGELOG } from '../config/version.js';
+import { checkForUpdate, onUpdateAvailable } from '../services/updater.js';
+import { show as showUpdateBanner } from './updateBanner.js';
 
 const REST_OPTIONS = [30, 45, 60, 75, 90, 105, 120, 150, 180];
 
 /** Ids des exercices dont le panneau d'édition est ouvert. */
 const openEditors = new Set();
+
+/** Dernière mise à jour détectée (version proposée), pour le bouton « Vérifier ». */
+let latestUpdate = {};
+onUpdateAvailable((info) => { latestUpdate = info; });
 
 let root = null;
 
@@ -73,7 +80,28 @@ function render() {
       <input type="file" accept="application/json,.json" data-role="import-file" hidden>
       <button class="btn btn--danger-ghost btn--block" data-action="reset-program">Réinitialiser le programme par défaut</button>
     </section>
-    <p class="footer-note muted">Suivi Muscu · fonctionne hors-ligne</p>`;
+    <h2 class="section-title">Application</h2>
+    <section class="card settings app-version">
+      <div class="app-version__row">
+        <div>
+          <strong>Version ${APP_VERSION}</strong>
+          <span class="muted app-version__hint">Fonctionne hors-ligne · mise à jour proposée automatiquement</span>
+        </div>
+      </div>
+      <button class="btn btn--ghost btn--block" data-action="check-update">🔄 Vérifier les mises à jour</button>
+      <details class="changelog">
+        <summary class="card__summary"><span>Nouveautés</span></summary>
+        <ul class="changelog__list">
+          ${CHANGELOG.map((entry) => `
+            <li>
+              <strong>${escapeHtml(entry.version)}</strong>
+              <span class="muted">${new Date(entry.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+              <ul>${entry.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join('')}</ul>
+            </li>`).join('')}
+        </ul>
+      </details>
+    </section>
+    <p class="footer-note muted">Suivi Muscu ${APP_VERSION}</p>`;
   mountRemindersSettings(root.querySelector('[data-role="reminders"]'));
 }
 
@@ -327,6 +355,18 @@ async function onClick(event) {
     case 'import':
       root.querySelector('[data-role="import-file"]').click();
       break;
+    case 'check-update': {
+      btn.disabled = true;
+      btn.textContent = 'Vérification…';
+      const result = await checkForUpdate();
+      btn.disabled = false;
+      btn.textContent = '🔄 Vérifier les mises à jour';
+      if (result === 'available') showUpdateBanner(latestUpdate);
+      else if (result === 'up-to-date') toast(`Tu as la dernière version (${APP_VERSION})`, 'success');
+      else if (result === 'offline') toast('Pas de connexion : vérification impossible', 'error');
+      else toast('Mises à jour indisponibles dans ce navigateur', 'error');
+      break;
+    }
     case 'reset-program': {
       const ok = await confirmDialog({
         title: 'Réinitialiser le programme ?',

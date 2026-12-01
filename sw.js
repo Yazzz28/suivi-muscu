@@ -3,10 +3,12 @@
  * Tous les chemins sont relatifs à l'emplacement de sw.js, ce qui fonctionne
  * aussi bien en local qu'en sous-dossier GitHub Pages (/<repo>/).
  *
- * Pensez à incrémenter CACHE_VERSION à chaque déploiement modifiant un fichier.
+ * Mises à jour : à chaque déploiement modifiant un fichier, incrémenter CACHE_VERSION
+ * (même valeur que APP_VERSION dans js/config/version.js). Le navigateur installe alors
+ * la nouvelle version en attente, et l'app propose « Recharger » à l'utilisateur.
  */
 
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = '1.3.0';
 const CACHE_NAME = `suivi-muscu-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -21,6 +23,9 @@ const PRECACHE = [
   // JS
   './js/main.js',
   './js/config/defaultProgram.js',
+  './js/config/version.js',
+  './js/services/updater.js',
+  './js/ui/updateBanner.js',
   './js/state/store.js',
   './js/services/storage.js',
   './js/services/timer.js',
@@ -55,11 +60,20 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (event) => {
+  // `cache: 'reload'` contourne le cache HTTP (GitHub Pages : 10 min) pour pré-charger les fichiers à jour.
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE))
-      .then(() => self.skipWaiting()),
+      .then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' })))),
   );
+  // Pas de skipWaiting ici : une nouvelle version attend l'accord de l'utilisateur (bouton « Recharger »).
+});
+
+self.addEventListener('message', (event) => {
+  const type = event.data?.type;
+  // L'utilisateur a choisi « Recharger » : la version en attente prend la main.
+  if (type === 'SKIP_WAITING') self.skipWaiting();
+  // La page demande le numéro de cette version (réponse sur le port fourni).
+  if (type === 'GET_VERSION' && event.ports[0]) event.ports[0].postMessage({ version: CACHE_VERSION });
 });
 
 self.addEventListener('activate', (event) => {

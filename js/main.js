@@ -10,6 +10,8 @@ import { initHistoryView } from './ui/historyView.js';
 import { initSettingsView } from './ui/settingsView.js';
 import { initTimerBar } from './ui/timerBar.js';
 import { initAlarm } from './ui/alarm.js';
+import { initUpdateBanner } from './ui/updateBanner.js';
+import { initUpdater } from './services/updater.js';
 import { unlockAudio } from './services/audio.js';
 
 const ROUTES = {
@@ -35,15 +37,6 @@ function route() {
   window.scrollTo({ top: 0 });
 }
 
-/** Enregistre le Service Worker (chemin relatif : compatible sous-dossier GitHub Pages). */
-function registerServiceWorker() {
-  if (!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch((err) => {
-      console.warn('[sw] Enregistrement impossible :', err);
-    });
-  });
-}
 
 function init() {
   initTimerBar(document.getElementById('timer-bar'));
@@ -60,7 +53,9 @@ function init() {
   // Les navigateurs mobiles n'autorisent le son qu'après une interaction.
   document.addEventListener('pointerdown', unlockAudio, { once: true });
 
-  registerServiceWorker();
+  // Service Worker (hors-ligne) + bandeau « Nouvelle version disponible ».
+  initUpdateBanner(document.getElementById('update-banner'));
+  window.addEventListener('load', () => { initUpdater(); });
 }
 
 init();

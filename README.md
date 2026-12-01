@@ -13,7 +13,8 @@ HTML5 / CSS3 / JavaScript Vanilla (ES Modules natifs), sans framework ni build, 
 - Aide au placement : illustration détaillée, schéma SVG, muscles ciblés et consignes pour chaque exercice.
 - Historique : durée, volume, détail par exercice, records.
 - Programme modifiable, ajout d'exercices, export / import JSON.
-- Rappels d'entraînement : jours + heure au choix, réveil avec « Repousser » / « Arrêter », notification système, export vers Google Agenda ou fichier .ics.
+- Rappels d’entraînement : jours + heure au choix, réveil avec « Repousser » / « Arrêter », notification système, export vers Samsung Agenda, iPhone (fichier .ics) ou Google Agenda.
+- Mises à jour : numéro de version, bandeau « Nouvelle version disponible » avec bouton Recharger, liste des nouveautés.
 
 ## Installer sur smartphone
 
@@ -31,7 +32,7 @@ python -m http.server 8000
 # puis http://localhost:8000
 ```
 
-À chaque déploiement modifiant un fichier, incrémenter `CACHE_VERSION` dans `sw.js` pour que les téléphones récupèrent la nouvelle version.
+À chaque déploiement modifiant un fichier : incrémenter `APP_VERSION` (et le journal) dans `js/config/version.js` **et** la même valeur dans `CACHE_VERSION` de `sw.js`. L'app installée affiche alors « Nouvelle version disponible · Recharger ».
 
 ## Calcul du volume
 
