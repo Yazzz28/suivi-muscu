@@ -1,0 +1,89 @@
+/**
+ * Service Worker — stratégie cache-first, 100 % hors-ligne.
+ * Tous les chemins sont relatifs à l'emplacement de sw.js, ce qui fonctionne
+ * aussi bien en local qu'en sous-dossier GitHub Pages (/<repo>/).
+ *
+ * Pensez à incrémenter CACHE_VERSION à chaque déploiement modifiant un fichier.
+ */
+
+const CACHE_VERSION = 'v1';
+const CACHE_NAME = `suivi-muscu-${CACHE_VERSION}`;
+
+const PRECACHE = [
+  './',
+  './index.html',
+  './manifest.json',
+  // CSS
+  './css/main.css',
+  './css/variables.css',
+  './css/base.css',
+  './css/components.css',
+  // JS
+  './js/main.js',
+  './js/config/defaultProgram.js',
+  './js/state/store.js',
+  './js/services/storage.js',
+  './js/services/timer.js',
+  './js/services/audio.js',
+  './js/services/wakeLock.js',
+  './js/ui/dom.js',
+  './js/ui/workoutView.js',
+  './js/ui/timerBar.js',
+  './js/ui/historyView.js',
+  './js/ui/settingsView.js',
+  // Schémas
+  './assets/diagrams/fentes-bulgares.svg',
+  './assets/diagrams/developpe-militaire.svg',
+  './assets/diagrams/tirage-bucheron.svg',
+  './assets/diagrams/pompes-poignees.svg',
+  './assets/diagrams/kettlebell-swing.svg',
+  './assets/diagrams/releves-genoux.svg',
+  // Icônes
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('suivi-muscu-') && key !== CACHE_NAME).map((key) => caches.delete(key)),
+      ))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.match(request, { ignoreSearch: true }).then((cached) => {
+      if (cached) return cached;
+      return fetch(request)
+        .then((response) => {
+          // Mise en cache opportuniste des ressources valides non pré-cachées.
+          if (response.ok && response.type === 'basic') {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => {
+          // Hors-ligne : pour une navigation, on sert la coquille de l'app.
+          if (request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
+        });
+    }),
+  );
+});

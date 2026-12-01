@@ -1,0 +1,67 @@
+/* Thème sombre par défaut : couleurs, espacements, typographie. */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg: #0f1115;
+  --surface: #181b22;
+  --surface-2: #20242d;
+  --surface-3: #2a2f3a;
+  --border: #2c313c;
+
+  /* Texte */
+  --text: #e8eaed;
+  --text-muted: #9aa3b2;
+  --text-faint: #6b7383;
+
+  /* Accents */
+  --accent: #f97316;
+  --accent-strong: #ff8a3d;
+  --accent-soft: rgba(249, 115, 22, 0.14);
+  --on-accent: #1a0d03;
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --info: #38bdf8;
+
+  /* Espacements */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Rayons */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Cibles tactiles */
+  --tap: 48px;
+  --tap-lg: 56px;
+
+  /* Typographie */
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-num: ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+
+  /* Mise en page */
+  --max-width: 560px;
+  --tabbar-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+
+  /* Ombres & transitions */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

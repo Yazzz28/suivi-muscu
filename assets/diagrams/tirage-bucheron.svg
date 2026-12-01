@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t d">
+  <title id="t">Tirage bûcheron – vue de profil</title>
+  <desc id="d">Main et genou opposés en appui sur un banc, dos parfaitement plat, le coude est tiré vers la hanche en serrant l’omoplate.</desc>
+  <defs>
+    <style>
+      .b{stroke:#e8eaed;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .limb{stroke-width:9}.torso{stroke-width:15}.arm{stroke-width:8}
+      .far{stroke:#9aa3b2}
+      .ghost{opacity:.3}
+      .eq{stroke:#6b7383;stroke-width:5;stroke-linecap:round;fill:none}
+      .m{fill:#f97316;opacity:.65}
+      .arr{stroke:#f97316;stroke-width:3;fill:none;stroke-linecap:round}
+      .ref{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 4;fill:none}
+      .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:10px;font-weight:700;fill:#9aa3b2}
+      .ta{fill:#f97316}.tc{fill:#38bdf8}
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+  </defs>
+
+  <line x1="12" y1="200" x2="308" y2="200" stroke="#343b49" stroke-width="2"/>
+
+  <!-- Jambe d'appui au sol (côté éloigné) -->
+  <path class="b limb far" d="M112 92 L84 146 L74 196"/>
+  <path class="b far" stroke-width="7" d="M74 196 L94 198"/>
+
+  <!-- Banc -->
+  <rect x="96" y="128" width="160" height="10" rx="3" fill="#343b49" stroke="#6b7383" stroke-width="2"/>
+  <line class="eq" x1="108" y1="138" x2="108" y2="200"/>
+  <line class="eq" x1="244" y1="138" x2="244" y2="200"/>
+
+  <!-- Genou en appui sur le banc -->
+  <path class="b limb" d="M112 92 L124 124 L102 124"/>
+
+  <!-- Dos plat -->
+  <path class="b torso" d="M112 92 L200 84"/>
+  <circle cx="222" cy="82" r="12" fill="#e8eaed"/>
+
+  <!-- Main d'appui sur le banc (bras tendu) -->
+  <path class="b arm far" d="M202 88 L214 124"/>
+
+  <!-- Position basse (fantôme) : bras tendu -->
+  <g class="ghost">
+    <path class="b arm" d="M196 88 L196 120 L196 150"/>
+    <circle cx="196" cy="156" r="8" fill="#6b7383"/>
+  </g>
+
+  <!-- Muscles ciblés : grand dorsal, trapèze -->
+  <ellipse class="m" cx="150" cy="89" rx="24" ry="6" transform="rotate(-5 150 89)"/>
+  <ellipse class="m" cx="194" cy="82" rx="8" ry="5" transform="rotate(-5 194 82)"/>
+
+  <!-- Position haute : coude remonté au-dessus du dos, main près de la hanche -->
+  <path class="b arm" d="M196 88 L158 64 L158 112"/>
+  <ellipse class="m" cx="177" cy="76" rx="12" ry="4.5" transform="rotate(32 177 76)"/>
+  <rect x="144" y="113" width="28" height="7" rx="2" fill="#6b7383"/>
+  <rect x="142" y="107" width="7" height="19" rx="2" fill="#6b7383"/>
+  <rect x="167" y="107" width="7" height="19" rx="2" fill="#6b7383"/>
+
+  <!-- Repère : dos plat -->
+  <line class="ref" x1="104" y1="76" x2="146" y2="72"/>
+  <text class="t tc" x="98" y="70" text-anchor="end">dos plat</text>
+
+  <!-- Trajectoire du coude : vers l'arrière, vers la hanche -->
+  <path class="arr" d="M206 52 Q172 30 134 50" marker-end="url(#ao)"/>
+  <text class="t ta" x="170" y="26" text-anchor="middle">coude → hanche</text>
+  <text class="t ta" x="176" y="166" text-anchor="middle">tirer le coude</text>
+  <text class="t ta" x="176" y="178" text-anchor="middle">vers la hanche</text>
+  <text class="t" x="176" y="190" text-anchor="middle">(pas vers l’épaule)</text>
+
+  <text class="t" x="46" y="112" text-anchor="middle">main et genou</text>
+  <text class="t" x="46" y="124" text-anchor="middle">opposés en appui</text>
+</svg>

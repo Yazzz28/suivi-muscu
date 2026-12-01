@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t d">
+  <title id="t">Développé militaire – vue de face</title>
+  <desc id="d">Debout, haltères poussés verticalement des épaules jusqu’au-dessus de la tête, tronc gainé (abdos et fessiers contractés), coudes légèrement devant le buste.</desc>
+  <defs>
+    <style>
+      .b{stroke:#e8eaed;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .limb{stroke-width:9}.arm{stroke-width:8}
+      .ghost{opacity:.3}
+      .db{fill:#6b7383}
+      .m{fill:#f97316;opacity:.65}
+      .arr{stroke:#f97316;stroke-width:3;fill:none;stroke-linecap:round}
+      .ref{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 4;fill:none}
+      .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:10px;font-weight:700;fill:#9aa3b2}
+      .ta{fill:#f97316}.tc{fill:#38bdf8}
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+  </defs>
+
+  <line x1="60" y1="202" x2="260" y2="202" stroke="#343b49" stroke-width="2"/>
+
+  <!-- Position basse (fantôme) : haltères à hauteur d'épaules -->
+  <g class="ghost">
+    <path class="b arm" d="M136 84 L114 106 L113 78"/>
+    <path class="b arm" d="M184 84 L206 106 L207 78"/>
+    <rect class="db" x="99" y="72" width="28" height="6" rx="2"/>
+    <rect class="db" x="97" y="66" width="6" height="18" rx="2"/><rect class="db" x="123" y="66" width="6" height="18" rx="2"/>
+    <rect class="db" x="193" y="72" width="28" height="6" rx="2"/>
+    <rect class="db" x="191" y="66" width="6" height="18" rx="2"/><rect class="db" x="217" y="66" width="6" height="18" rx="2"/>
+  </g>
+
+  <!-- Jambes -->
+  <path class="b limb" d="M150 142 L146 172 L142 198"/>
+  <path class="b limb" d="M170 142 L174 172 L178 198"/>
+
+  <!-- Tronc -->
+  <path class="b" stroke-width="30" d="M160 92 L160 136"/>
+  <path class="b limb" d="M136 84 L184 84"/>
+  <circle cx="160" cy="60" r="13" fill="#e8eaed"/>
+
+  <!-- Bras en position haute -->
+  <path class="b arm" d="M136 84 L124 54 L128 26"/>
+  <path class="b arm" d="M184 84 L196 54 L192 26"/>
+  <rect class="db" x="114" y="20" width="28" height="6" rx="2"/>
+  <rect class="db" x="112" y="14" width="6" height="18" rx="2"/><rect class="db" x="138" y="14" width="6" height="18" rx="2"/>
+  <rect class="db" x="178" y="20" width="28" height="6" rx="2"/>
+  <rect class="db" x="176" y="14" width="6" height="18" rx="2"/><rect class="db" x="202" y="14" width="6" height="18" rx="2"/>
+
+  <!-- Muscles ciblés : épaules + triceps -->
+  <circle class="m" cx="134" cy="84" r="9"/>
+  <circle class="m" cx="186" cy="84" r="9"/>
+  <ellipse class="m" cx="130" cy="69" rx="4.5" ry="12" transform="rotate(-22 130 69)"/>
+  <ellipse class="m" cx="190" cy="69" rx="4.5" ry="12" transform="rotate(22 190 69)"/>
+
+  <!-- Trajectoire verticale -->
+  <line class="arr" x1="88" y1="96" x2="88" y2="22" marker-end="url(#ao)"/>
+  <line class="arr" x1="232" y1="96" x2="232" y2="22" marker-end="url(#ao)"/>
+  <text class="t ta" x="268" y="52" text-anchor="middle">poussée</text>
+  <text class="t ta" x="268" y="64" text-anchor="middle">verticale</text>
+
+  <!-- Gainage -->
+  <rect class="ref" x="138" y="106" width="44" height="44" rx="8"/>
+  <text class="t tc" x="194" y="126">abdos + fessiers</text>
+  <text class="t tc" x="194" y="138">contractés</text>
+  <text class="t tc" x="194" y="150">(pas de cambrure)</text>
+
+  <!-- Coudes -->
+  <path class="ref" style="stroke-dasharray:none" d="M62 150 Q90 140 110 112" marker-end="url(#ac)"/>
+  <text class="t tc" x="14" y="164">coudes légèrement</text>
+  <text class="t tc" x="14" y="176">devant le buste</text>
+</svg>

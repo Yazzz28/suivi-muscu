@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t d">
+  <title id="t">Fentes bulgares – vue de profil</title>
+  <desc id="d">Pied arrière surélevé sur un support hauteur genou, buste légèrement penché, genou avant aligné au-dessus du pied, 85 à 90 % du poids sur la jambe avant.</desc>
+  <defs>
+    <style>
+      .b{stroke:#e8eaed;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .limb{stroke-width:9}.torso{stroke-width:15}.arm{stroke-width:8}
+      .eq{stroke:#6b7383;stroke-width:5;stroke-linecap:round;fill:none}
+      .m{fill:#f97316;opacity:.65}
+      .arr{stroke:#f97316;stroke-width:3;fill:none;stroke-linecap:round}
+      .ref{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 4;fill:none}
+      .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:10px;font-weight:700;fill:#9aa3b2}
+      .ta{fill:#f97316}.tc{fill:#38bdf8}
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+  </defs>
+
+  <!-- Sol -->
+  <line x1="12" y1="200" x2="308" y2="200" stroke="#343b49" stroke-width="2"/>
+
+  <!-- Support (chaise / banc) -->
+  <rect x="28" y="134" width="84" height="10" rx="3" fill="#343b49" stroke="#6b7383" stroke-width="2"/>
+  <line class="eq" x1="38" y1="144" x2="38" y2="200"/>
+  <line class="eq" x1="102" y1="144" x2="102" y2="200"/>
+  <text class="t" x="66" y="166" text-anchor="middle">support</text>
+  <text class="t" x="66" y="178" text-anchor="middle">hauteur genou</text>
+
+  <!-- Jambe arrière (pied posé sur le support) -->
+  <path class="b limb" d="M152 142 L128 186 L104 131"/>
+  <path class="b" stroke-width="7" d="M104 131 L86 130"/>
+
+  <!-- Jambe avant -->
+  <path class="b limb" d="M152 142 L206 146 L204 194"/>
+  <path class="b" stroke-width="7" d="M204 194 L226 196"/>
+
+  <!-- Muscles ciblés : quadriceps + fessiers -->
+  <ellipse class="m" cx="181" cy="143" rx="22" ry="6.5" transform="rotate(4 181 143)"/>
+  <ellipse class="m" cx="148" cy="137" rx="9" ry="12"/>
+
+  <!-- Buste légèrement incliné -->
+  <path class="b torso" d="M152 140 L170 80"/>
+  <circle cx="176" cy="58" r="12" fill="#e8eaed"/>
+  <path class="b arm" d="M170 86 L171 112 L172 136"/>
+  <circle cx="172" cy="141" r="8" fill="#6b7383"/>
+
+  <!-- Repère : inclinaison du buste -->
+  <line class="ref" x1="152" y1="142" x2="152" y2="70"/>
+  <path class="ref" style="stroke-dasharray:none" d="M152 102 A40 40 0 0 1 163 103.5"/>
+  <text class="t tc" x="144" y="66" text-anchor="end">buste légèrement</text>
+  <text class="t tc" x="144" y="78" text-anchor="end">penché vers l’avant</text>
+
+  <!-- Repère : genou aligné avec le pied -->
+  <line class="ref" x1="206" y1="122" x2="206" y2="200"/>
+  <text class="t tc" x="206" y="214" text-anchor="middle">genou aligné avec le pied</text>
+
+  <!-- Mouvement : descendre / monter -->
+  <line class="arr" x1="222" y1="60" x2="222" y2="106" marker-start="url(#ao)" marker-end="url(#ao)"/>
+  <text class="t ta" x="232" y="80">monter</text>
+  <text class="t ta" x="232" y="92">descendre</text>
+
+  <!-- Répartition du poids -->
+  <line class="arr" style="stroke-width:5" x1="266" y1="152" x2="266" y2="188" marker-end="url(#ao)"/>
+  <text class="t ta" x="266" y="134" text-anchor="middle">85–90 %</text>
+  <text class="t ta" x="266" y="146" text-anchor="middle">du poids</text>
+</svg>

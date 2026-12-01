@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Suivi Muscu</title>
+  <meta name="description" content="Suivi de séances de musculation à la maison, 100 % hors-ligne.">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="color-scheme" content="dark">
+
+  <!-- PWA / iOS -->
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Suivi Muscu">
+
+  <link rel="stylesheet" href="./css/main.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section id="view-workout" class="view" aria-label="Séance"></section>
+    <section id="view-history" class="view" aria-label="Historique" hidden></section>
+    <section id="view-settings" class="view" aria-label="Programme et réglages" hidden></section>
+  </main>
+
+  <!-- Barre flottante de récupération -->
+  <div id="timer-bar" class="timer-bar" hidden></div>
+
+  <!-- Navigation par onglets -->
+  <nav class="tabbar" aria-label="Navigation principale">
+    <a class="tabbar__link" href="#seance">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11" /></svg>
+      <span>Séance</span>
+    </a>
+    <a class="tabbar__link" href="#historique">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4M12 7v5l3 2" /></svg>
+      <span>Historique</span>
+    </a>
+    <a class="tabbar__link" href="#programme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" /><circle cx="16" cy="6" r="2" /><circle cx="10" cy="12" r="2" /><circle cx="18" cy="18" r="2" /></svg>
+      <span>Programme</span>
+    </a>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="app-dialog"></dialog>
+
+  <noscript><p class="noscript">JavaScript est nécessaire pour utiliser Suivi Muscu.</p></noscript>
+</body>
+</html>

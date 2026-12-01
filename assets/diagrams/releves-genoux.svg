@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t d">
+  <title id="t">Relevés de genoux à la barre – vue de profil</title>
+  <desc id="d">Suspendu bras tendus à la barre, les genoux remontent vers la poitrine en enroulant le bas du dos (bascule du bassin), sans balancer le corps.</desc>
+  <defs>
+    <style>
+      .b{stroke:#e8eaed;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .limb{stroke-width:9}.torso{stroke-width:15}.arm{stroke-width:8}
+      .ghost{opacity:.3}
+      .m{fill:#f97316;opacity:.7}
+      .arr{stroke:#f97316;stroke-width:3;fill:none;stroke-linecap:round}
+      .ref{stroke:#38bdf8;stroke-width:2;stroke-dasharray:5 4;fill:none}
+      .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:10px;font-weight:700;fill:#9aa3b2}
+      .ta{fill:#f97316}.tc{fill:#38bdf8}
+    </style>
+    <marker id="ao" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker>
+    <marker id="ac" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#38bdf8"/></marker>
+  </defs>
+
+  <!-- Barre -->
+  <line x1="70" y1="20" x2="250" y2="20" stroke="#6b7383" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Position de départ (fantôme) : jambes pendantes -->
+  <g class="ghost">
+    <path class="b limb" d="M154 128 L156 168 L150 204"/>
+    <path class="b" stroke-width="7" d="M150 204 L166 208"/>
+  </g>
+
+  <!-- Bras tendus -->
+  <path class="b arm" d="M160 22 L160 62"/>
+  <circle cx="176" cy="50" r="11" fill="#e8eaed"/>
+
+  <!-- Tronc légèrement enroulé -->
+  <path class="b torso" d="M160 64 Q162 100 152 128"/>
+
+  <!-- Genoux remontés vers la poitrine -->
+  <path class="b limb" d="M152 128 L198 110 L192 158"/>
+  <path class="b" stroke-width="7" d="M192 158 L208 162"/>
+
+  <!-- Muscles ciblés : abdominaux -->
+  <ellipse class="m" cx="164" cy="98" rx="5" ry="20" transform="rotate(8 164 98)"/>
+
+  <!-- Trajectoire des genoux -->
+  <path class="arr" d="M168 190 Q218 178 214 122" marker-end="url(#ao)"/>
+  <text class="t ta" x="250" y="146" text-anchor="middle">genoux vers</text>
+  <text class="t ta" x="250" y="158" text-anchor="middle">la poitrine</text>
+
+  <!-- Enroulement du bassin -->
+  <path class="ref" style="stroke-dasharray:none" d="M136 146 A20 20 0 0 1 134 112" marker-end="url(#ac)"/>
+  <text class="t tc" x="110" y="120" text-anchor="end">enrouler le bas</text>
+  <text class="t tc" x="110" y="132" text-anchor="end">du dos (bassin</text>
+  <text class="t tc" x="110" y="144" text-anchor="end">vers l’avant)</text>
+
+  <text class="t" x="150" y="44" text-anchor="end">bras tendus</text>
+  <text class="t" x="290" y="210" text-anchor="end">sans balancer le corps</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="t d">
+  <title id="t">Pompes sur poignées – vue de dessus</title>
+  <desc id="d">Poignées orientées en V inversé à 30–45°, coudes dirigés vers l’arrière à 45° du buste pour former une flèche, jamais en T à 90°.</desc>
+  <defs>
+    <style>
+      .b{stroke:#e8eaed;stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .limb{stroke-width:10}
+      .m{fill:#f97316;opacity:.65}
+      .h{stroke:#6b7383;stroke-width:11;stroke-linecap:round}
+      .arr{stroke:#f97316;stroke-width:3;fill:none;stroke-linecap:round}
+      .ref{stroke:#38bdf8;stroke-width:2;stroke-dasharray:4 3;fill:none}
+      .bad{stroke:#6b7383;stroke-width:2;stroke-dasharray:4 3;fill:none}
+      .t{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:10px;font-weight:700;fill:#9aa3b2}
+      .ta{fill:#f97316}.tc{fill:#38bdf8}
+    </style>
+  </defs>
+
+  <!-- Repère « T à 90° » à éviter -->
+  <line class="bad" x1="194" y1="72" x2="262" y2="72"/>
+  <line class="bad" x1="126" y1="72" x2="58" y2="72"/>
+  <text class="t" x="266" y="75">✗ 90° (T)</text>
+
+  <!-- Jambes (vers le bas de l'image) -->
+  <path class="b limb" d="M150 146 L152 216"/>
+  <path class="b limb" d="M170 146 L168 216"/>
+
+  <!-- Tronc vu de dessus -->
+  <path class="b" stroke-width="34" d="M160 80 L160 140"/>
+  <path class="b" stroke-width="12" d="M128 72 L192 72"/>
+  <circle cx="160" cy="46" r="13" fill="#e8eaed"/>
+
+  <!-- Bras : coudes à 45°, forme de flèche -->
+  <path class="b limb" d="M128 72 L98 102"/>
+  <path class="b limb" d="M192 72 L222 102"/>
+
+  <!-- Poignées en V inversé -->
+  <line class="h" x1="90" y1="114" x2="106" y2="90"/>
+  <line class="h" x1="230" y1="114" x2="214" y2="90"/>
+  <circle cx="98" cy="102" r="6" fill="#e8eaed"/>
+  <circle cx="222" cy="102" r="6" fill="#e8eaed"/>
+
+  <!-- Muscles ciblés : pectoraux, épaules avant, triceps -->
+  <ellipse class="m" cx="147" cy="86" rx="12" ry="9"/>
+  <ellipse class="m" cx="173" cy="86" rx="12" ry="9"/>
+  <ellipse class="m" cx="113" cy="87" rx="12" ry="4.5" transform="rotate(-45 113 87)"/>
+  <ellipse class="m" cx="207" cy="87" rx="12" ry="4.5" transform="rotate(45 207 87)"/>
+
+  <!-- Angle des poignées (30–45°) -->
+  <line class="ref" x1="98" y1="78" x2="98" y2="128"/>
+  <path class="ref" style="stroke-dasharray:none" d="M98 84 A18 18 0 0 1 108 87"/>
+  <text class="t tc" x="44" y="146" text-anchor="middle">poignées en</text>
+  <text class="t tc" x="44" y="158" text-anchor="middle">V inversé</text>
+  <text class="t tc" x="44" y="170" text-anchor="middle">30–45°</text>
+
+  <!-- Angle des coudes (45° du buste) -->
+  <line class="ref" x1="192" y1="72" x2="192" y2="128"/>
+  <path class="arr" stroke-width="2.5" d="M192 96 A24 24 0 0 0 209 89"/>
+  <text class="t ta" x="180" y="122">45°</text>
+  <text class="t ta" x="272" y="140" text-anchor="middle">coudes vers</text>
+  <text class="t ta" x="272" y="152" text-anchor="middle">l’arrière à 45°</text>
+  <text class="t ta" x="272" y="164" text-anchor="middle">= forme de flèche</text>
+
+  <text class="t" x="44" y="34" text-anchor="middle">tête</text>
+  <text class="t" x="44" y="46" text-anchor="middle">(vue de dessus)</text>
+</svg>
