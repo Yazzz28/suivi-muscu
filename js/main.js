@@ -9,6 +9,7 @@ import { initWorkoutView } from './ui/workoutView.js';
 import { initHistoryView } from './ui/historyView.js';
 import { initSettingsView } from './ui/settingsView.js';
 import { initTimerBar } from './ui/timerBar.js';
+import { initAlarm } from './ui/alarm.js';
 import { unlockAudio } from './services/audio.js';
 
 const ROUTES = {
@@ -52,6 +53,9 @@ function init() {
 
   window.addEventListener('hashchange', route);
   route();
+
+  // Après le routage : le réveil peut démarrer une séance et changer d'onglet.
+  initAlarm(document.getElementById('alarm'));
 
   // Les navigateurs mobiles n'autorisent le son qu'après une interaction.
   document.addEventListener('pointerdown', unlockAudio, { once: true });

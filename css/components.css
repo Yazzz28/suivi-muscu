@@ -1137,3 +1137,170 @@ details[open] > .ex-edit__summary::after {
 .dialog__actions .btn {
   flex: 1 1 auto;
 }
+
+/* ================= Rappels d'entraînement ================= */
+
+.rules {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.rule {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: opacity 0.2s;
+}
+
+.rule.is-off {
+  opacity: 0.55;
+}
+
+.day-picker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.day-picker__day {
+  aspect-ratio: 1;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 800;
+}
+
+.day-picker__day[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.rule__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.rule__time {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-lg);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-num);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color-scheme: dark;
+}
+
+.rule__time:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.rule__summary {
+  font-size: var(--fs-sm);
+}
+
+.reminders__options {
+  margin-top: 0;
+  align-items: end;
+}
+
+.reminders__sound {
+  min-height: var(--tap);
+}
+
+.reminders__next {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  font-size: var(--fs-sm);
+}
+
+.reminders__calendar {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-sm);
+}
+
+/* Écran de réveil plein écran */
+.alarm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--space-6) + var(--safe-top)) var(--space-5) calc(var(--space-6) + var(--safe-bottom));
+  background: radial-gradient(circle at 50% 30%, rgba(249, 115, 22, 0.22), transparent 60%), #0b0c10;
+  animation: view-in 0.25s var(--ease);
+}
+
+body.has-alarm {
+  overflow: hidden;
+}
+
+.alarm__panel {
+  width: 100%;
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.alarm__pulse {
+  font-size: 4.5rem;
+  line-height: 1;
+  animation: alarm-shake 0.5s ease-in-out infinite;
+}
+
+@keyframes alarm-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+}
+
+.alarm__time {
+  font-family: var(--font-num);
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.alarm__title {
+  font-size: var(--fs-2xl);
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.alarm__subtitle {
+  color: var(--text-muted);
+}
+
+.alarm__actions {
+  width: 100%;
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.alarm__btn {
+  min-height: var(--tap-lg);
+  font-size: var(--fs-lg);
+}

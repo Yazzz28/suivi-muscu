@@ -7,7 +7,7 @@
  *   chaque vue puisse décider de se re-rendre (ou non) et sur quelle portée.
  */
 
-import { createDefaultProgram, DEFAULT_SETTINGS } from '../config/defaultProgram.js';
+import { createDefaultProgram, DEFAULT_SETTINGS, DEFAULT_REMINDERS } from '../config/defaultProgram.js';
 import { loadState, saveState } from '../services/storage.js';
 
 /* ------------------------------------------------------------------ */
@@ -21,9 +21,15 @@ function normalize(raw) {
     ? { warmup: Array.isArray(base.program.warmup) ? base.program.warmup : createDefaultProgram().warmup,
         exercises: base.program.exercises }
     : createDefaultProgram();
+  const savedReminders = base.reminders && typeof base.reminders === 'object' ? base.reminders : {};
   return {
     program,
     settings: { ...DEFAULT_SETTINGS, ...(base.settings || {}) },
+    reminders: {
+      ...structuredClone(DEFAULT_REMINDERS),
+      ...savedReminders,
+      rules: Array.isArray(savedReminders.rules) ? savedReminders.rules : structuredClone(DEFAULT_REMINDERS.rules),
+    },
     activeSession: base.activeSession || null,
     history: Array.isArray(base.history) ? base.history : [],
   };
@@ -336,6 +342,37 @@ export function updateSettings(patch) {
   update((draft) => {
     Object.assign(draft.settings, patch);
   }, { type: 'settings' });
+}
+
+/* ------------------------------------------------------------------ */
+/* Actions : rappels d'entraînement                                     */
+/* ------------------------------------------------------------------ */
+
+/** Met à jour les options générales des rappels (enabled, snoozeMin, snoozedUntil…). */
+export function updateReminders(patch) {
+  update((draft) => {
+    Object.assign(draft.reminders, patch);
+  }, { type: 'reminders' });
+}
+
+/** Ajoute un créneau de rappel (par défaut : samedi 10:00). */
+export function addReminderRule() {
+  update((draft) => {
+    draft.reminders.rules.push({ id: `rappel-${uid()}`, days: [6], time: '10:00', enabled: true });
+  }, { type: 'reminders' });
+}
+
+export function updateReminderRule(id, patch) {
+  update((draft) => {
+    const rule = draft.reminders.rules.find((r) => r.id === id);
+    if (rule) Object.assign(rule, patch);
+  }, { type: 'reminders' });
+}
+
+export function removeReminderRule(id) {
+  update((draft) => {
+    draft.reminders.rules = draft.reminders.rules.filter((r) => r.id !== id);
+  }, { type: 'reminders' });
 }
 
 /** Remplace tout l'état (import JSON). */

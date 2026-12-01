@@ -8,6 +8,7 @@ import { exportJSON, importJSON } from '../services/storage.js';
 import { beep, vibrate, unlockAudio } from '../services/audio.js';
 import { isWakeLockSupported } from '../services/wakeLock.js';
 import { escapeHtml, formatWeight, formatReps, formatRest, confirmDialog, toast } from './dom.js';
+import { mountRemindersSettings } from './remindersSettings.js';
 
 const REST_OPTIONS = [30, 45, 60, 75, 90, 105, 120, 150, 180];
 
@@ -52,6 +53,8 @@ function render() {
 
     ${renderAddForm()}
 
+    <div class="reminders-slot" data-role="reminders"></div>
+
     <h2 class="section-title">Préférences</h2>
     <section class="card settings">
       ${toggleRow('sound', 'Bip de fin de repos', 'Signal sonore synthétisé', settings.sound)}
@@ -71,6 +74,7 @@ function render() {
       <button class="btn btn--danger-ghost btn--block" data-action="reset-program">Réinitialiser le programme par défaut</button>
     </section>
     <p class="footer-note muted">Suivi Muscu · fonctionne hors-ligne</p>`;
+  mountRemindersSettings(root.querySelector('[data-role="reminders"]'));
 }
 
 function exerciseSummary(ex) {

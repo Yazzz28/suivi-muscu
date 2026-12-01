@@ -73,6 +73,7 @@ function onStoreChange(state, meta) {
       updateHeader();
       return;
     case 'settings':
+    case 'reminders':
       return;
     default:
       render();

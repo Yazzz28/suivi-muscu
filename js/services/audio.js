@@ -41,7 +41,43 @@ export function beep(count = 3) {
 
 /** Vibration courte (si supportée par l'appareil). */
 export function vibrate(pattern = [200, 100, 200, 100, 300]) {
+  // Chrome refuse la vibration tant que l'utilisateur n'a pas touché la page.
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
   if (typeof navigator.vibrate === 'function') navigator.vibrate(pattern);
+}
+
+/* ------------------------------------------------------------------ */
+/* Réveil : sonnerie en boucle jusqu'à « Arrêter » / « Repousser »      */
+/* ------------------------------------------------------------------ */
+
+const ALARM_INTERVAL_MS = 2500;
+const ALARM_MAX_MS = 2 * 60 * 1000; // coupure automatique après 2 min
+
+let alarmInterval = null;
+let alarmTimeout = null;
+
+/**
+ * Démarre la sonnerie du réveil (bips + vibration répétés).
+ * @param {{sound:boolean, vibration:boolean}} options
+ */
+export function startAlarm({ sound, vibration }) {
+  stopAlarm();
+  const ring = () => {
+    if (sound) beep(4);
+    if (vibration) vibrate([400, 200, 400, 200, 400]);
+  };
+  ring();
+  alarmInterval = setInterval(ring, ALARM_INTERVAL_MS);
+  alarmTimeout = setTimeout(stopAlarm, ALARM_MAX_MS);
+}
+
+/** Coupe la sonnerie du réveil. */
+export function stopAlarm() {
+  clearInterval(alarmInterval);
+  clearTimeout(alarmTimeout);
+  alarmInterval = null;
+  alarmTimeout = null;
+  if (typeof navigator.vibrate === 'function' && navigator.userActivation?.hasBeenActive !== false) navigator.vibrate(0);
 }
 
 /**

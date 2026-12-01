@@ -6,7 +6,7 @@
  * Pensez à incrémenter CACHE_VERSION à chaque déploiement modifiant un fichier.
  */
 
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `suivi-muscu-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -26,6 +26,10 @@ const PRECACHE = [
   './js/services/timer.js',
   './js/services/audio.js',
   './js/services/wakeLock.js',
+  './js/services/reminders.js',
+  './js/services/calendar.js',
+  './js/ui/alarm.js',
+  './js/ui/remindersSettings.js',
   './js/ui/dom.js',
   './js/ui/workoutView.js',
   './js/ui/timerBar.js',
@@ -93,4 +97,24 @@ self.addEventListener('fetch', (event) => {
         });
     }),
   );
+});
+
+/**
+ * Clic sur la notification de rappel d'entraînement.
+ * - Boutons « Repousser » / « Arrêter » : relayés à l'app si elle est ouverte.
+ * - Sinon, l'app est ouverte avec l'action en paramètre (?reminder=…).
+ */
+self.addEventListener('notificationclick', (event) => {
+  const action = event.action || 'open';
+  event.notification.close();
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    if (windows.length > 0) {
+      windows.forEach((client) => client.postMessage({ type: 'reminder-action', action }));
+      if (action === 'open' && 'focus' in windows[0]) await windows[0].focus();
+      return;
+    }
+    if (action === 'stop') return;
+    await self.clients.openWindow(`./?reminder=${action}#seance`);
+  })());
 });

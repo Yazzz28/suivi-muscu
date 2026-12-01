@@ -144,6 +144,19 @@ export const DEFAULT_SETTINGS = Object.freeze({
   wakeLock: true,
 });
 
+/**
+ * Rappels d'entraînement par défaut (désactivés tant que l'utilisateur ne les active pas).
+ * days : 0 = dimanche … 6 = samedi.
+ */
+export const DEFAULT_REMINDERS = Object.freeze({
+  enabled: false,
+  snoozeMin: 10,
+  alarmSound: true,
+  rules: [{ id: 'rappel-1', days: [3, 0], time: '18:30', enabled: true }],
+  snoozedUntil: null,
+  lastHandledAt: null,
+});
+
 /** Renvoie une copie profonde et modifiable du programme par défaut. */
 export function createDefaultProgram() {
   return structuredClone({

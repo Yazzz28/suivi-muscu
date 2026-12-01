@@ -13,6 +13,7 @@ HTML5 / CSS3 / JavaScript Vanilla (ES Modules natifs), sans framework ni build, 
 - Aide au placement : illustration détaillée, schéma SVG, muscles ciblés et consignes pour chaque exercice.
 - Historique : durée, volume, détail par exercice, records.
 - Programme modifiable, ajout d'exercices, export / import JSON.
+- Rappels d'entraînement : jours + heure au choix, réveil avec « Repousser » / « Arrêter », notification système, export vers Google Agenda ou fichier .ics.
 
 ## Installer sur smartphone
 
