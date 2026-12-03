@@ -74,7 +74,7 @@ function renderRecords(history) {
       <summary class="card__summary"><span>🏆 Records par exercice</span></summary>
       <ul class="records__list">
         ${[...records.values()].map((r) => `
-          <li><span>${escapeHtml(r.name)}</span><strong>${formatWeight(r.weight)} × ${r.reps}</strong></li>`).join('')}
+          <li><span>${escapeHtml(r.name)}</span><strong>${formatWeight(r.weight)} × ${escapeHtml(r.reps)}</strong></li>`).join('')}
       </ul>
     </details>`;
 }
@@ -105,7 +105,7 @@ function renderSession(h) {
               ? 'sauté'
               : !ex.sets.length
                 ? 'non réalisé'
-                : ex.sets.map((s) => `${formatWeight(s.weight)}×${s.reps}`).join(' · ')}</span>
+                : ex.sets.map((s) => `${formatWeight(s.weight)}×${escapeHtml(s.reps)}`).join(' · ')}</span>
           </li>`).join('')}
       </ul>
       <div class="history-item__actions">

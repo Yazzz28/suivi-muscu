@@ -94,7 +94,7 @@ export function ring(subtitle = 'C’est l’heure !', scheduledAt = Date.now())
       <p class="alarm__subtitle">${escapeHtml(subtitle)}${late ? ' · rappel en retard' : ''}</p>
       <div class="alarm__actions">
         <button class="btn btn--primary btn--xl btn--block" data-alarm="start">▶ Démarrer la séance</button>
-        <button class="btn btn--ghost btn--block alarm__btn" data-alarm="snooze">😴 Repousser ${reminders.snoozeMin} min</button>
+        <button class="btn btn--ghost btn--block alarm__btn" data-alarm="snooze">😴 Repousser ${escapeHtml(reminders.snoozeMin)} min</button>
         <button class="btn btn--danger-ghost btn--block alarm__btn" data-alarm="stop">Arrêter</button>
       </div>
     </div>`;

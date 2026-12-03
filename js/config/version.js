@@ -7,9 +7,16 @@
  * Le téléphone détecte alors le nouveau Service Worker et propose « Recharger ».
  */
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.3.1';
 
 export const CHANGELOG = Object.freeze([
+  {
+    version: '1.3.1',
+    date: '2026-12-03',
+    notes: [
+      'Sécurité : validation stricte des données importées/stockées, échappement HTML complet et politique CSP stricte.',
+    ],
+  },
   {
     version: '1.3.0',
     date: '2026-12-01',

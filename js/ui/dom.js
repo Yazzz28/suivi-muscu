@@ -20,7 +20,10 @@ export function formatWeight(kg) {
 }
 
 /** Formate un objectif de reps : « 10 » ou « 15-20 ». */
-export const formatReps = (ex) => (ex.repsMin === ex.repsMax ? `${ex.repsMin}` : `${ex.repsMin}-${ex.repsMax}`);
+export const formatReps = (ex) => {
+  const min = escapeHtml(ex.repsMin);
+  return ex.repsMin === ex.repsMax ? min : `${min}-${escapeHtml(ex.repsMax)}`;
+};
 
 /** Formate une durée de repos en « 1'30 ». */
 export function formatRest(sec) {

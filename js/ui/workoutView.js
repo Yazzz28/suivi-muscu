@@ -98,7 +98,7 @@ function renderIdle() {
       <span class="preview__num">${i + 1}</span>
       <div class="preview__body">
         <strong>${escapeHtml(ex.name)}</strong>
-        <span class="muted">${ex.sets} × ${formatReps(ex)}${ex.note ? ` · ${escapeHtml(ex.note)}` : ''}${ex.optional ? ' · optionnel' : ''}</span>
+        <span class="muted">${escapeHtml(ex.sets)} × ${formatReps(ex)}${ex.note ? ` · ${escapeHtml(ex.note)}` : ''}${ex.optional ? ' · optionnel' : ''}</span>
       </div>
       <span class="preview__meta">${formatWeight(ex.defaultWeight)}<br><span class="muted">${formatRest(ex.restSec)}</span></span>
     </li>`).join('');
@@ -172,7 +172,7 @@ function renderCardInner(entry, exIdx) {
   const ex = store.findExercise(entry.exerciseId);
   const allDone = entry.sets.length > 0 && entry.sets.every((s) => s.done);
   const last = store.getLastPerformance(entry.exerciseId);
-  const target = ex ? `${ex.sets} × ${formatReps(ex)}` : `${entry.sets.length} séries`;
+  const target = ex ? `${escapeHtml(ex.sets)} × ${formatReps(ex)}` : `${entry.sets.length} séries`;
   const sideLabel = entry.unilateral ? (ex?.note || 'par côté') : (ex?.note || '');
   const restSec = ex?.restSec ?? 90;
 
@@ -226,7 +226,7 @@ function stepper(field, value, exIdx, setIdx, label) {
     <div class="stepper">
       <button class="stepper__btn" data-action="dec" ${data} aria-label="${label} moins">−</button>
       <input class="stepper__input" type="number" inputmode="decimal" min="0" step="${field === 'weight' ? '0.5' : '1'}"
-        value="${value}" ${data} aria-label="${label} série ${setIdx + 1}">
+        value="${escapeHtml(value)}" ${data} aria-label="${label} série ${setIdx + 1}">
       <button class="stepper__btn" data-action="inc" ${data} aria-label="${label} plus">+</button>
     </div>`;
 }
@@ -309,8 +309,8 @@ function countSets(session) {
 /** « 10 kg × 10 · 10 · 9 » si poids identique, sinon « 10×10 · 12×8 ». */
 function formatPerf(sets) {
   const sameWeight = sets.every((s) => s.weight === sets[0].weight);
-  if (sameWeight) return `${formatWeight(sets[0].weight)} × ${sets.map((s) => s.reps).join(' · ')}`;
-  return sets.map((s) => `${formatWeight(s.weight)}×${s.reps}`).join(' · ');
+  if (sameWeight) return `${formatWeight(sets[0].weight)} × ${sets.map((s) => escapeHtml(s.reps)).join(' · ')}`;
+  return sets.map((s) => `${formatWeight(s.weight)}×${escapeHtml(s.reps)}`).join(' · ');
 }
 
 /* ------------------------------------------------------------------ */

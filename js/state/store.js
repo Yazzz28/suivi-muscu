@@ -9,30 +9,22 @@
 
 import { createDefaultProgram, DEFAULT_SETTINGS, DEFAULT_REMINDERS } from '../config/defaultProgram.js';
 import { loadState, saveState } from '../services/storage.js';
+import { sanitizeState } from './sanitize.js';
 
 /* ------------------------------------------------------------------ */
 /* Initialisation                                                       */
 /* ------------------------------------------------------------------ */
 
-/** Fusionne un état chargé/importé avec les valeurs par défaut. */
+/**
+ * Fusionne un état chargé/importé avec les valeurs par défaut, en ne gardant
+ * que des champs connus et correctement typés (voir sanitize.js).
+ */
 function normalize(raw) {
-  const base = raw && typeof raw === 'object' ? raw : {};
-  const program = base.program && Array.isArray(base.program.exercises)
-    ? { warmup: Array.isArray(base.program.warmup) ? base.program.warmup : createDefaultProgram().warmup,
-        exercises: base.program.exercises }
-    : createDefaultProgram();
-  const savedReminders = base.reminders && typeof base.reminders === 'object' ? base.reminders : {};
-  return {
-    program,
-    settings: { ...DEFAULT_SETTINGS, ...(base.settings || {}) },
-    reminders: {
-      ...structuredClone(DEFAULT_REMINDERS),
-      ...savedReminders,
-      rules: Array.isArray(savedReminders.rules) ? savedReminders.rules : structuredClone(DEFAULT_REMINDERS.rules),
-    },
-    activeSession: base.activeSession || null,
-    history: Array.isArray(base.history) ? base.history : [],
-  };
+  return sanitizeState(raw, {
+    program: createDefaultProgram(),
+    settings: DEFAULT_SETTINGS,
+    reminders: DEFAULT_REMINDERS,
+  });
 }
 
 let state = normalize(loadState());

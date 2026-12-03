@@ -106,7 +106,7 @@ function render() {
 }
 
 function exerciseSummary(ex) {
-  return `${ex.sets} × ${formatReps(ex)}${ex.unilateral ? ' /côté' : ''} · ${formatWeight(ex.defaultWeight)} · ${formatRest(ex.restSec)}${ex.optional ? ' · optionnel' : ''}`;
+  return `${escapeHtml(ex.sets)} × ${formatReps(ex)}${ex.unilateral ? ' /côté' : ''} · ${formatWeight(ex.defaultWeight)} · ${formatRest(ex.restSec)}${ex.optional ? ' · optionnel' : ''}`;
 }
 
 function renderEditor(ex, index, count) {
@@ -125,16 +125,16 @@ function renderEditor(ex, index, count) {
           <input type="text" data-key="name" value="${escapeHtml(ex.name)}" maxlength="60" required>
         </label>
         <label class="field">Séries
-          <input type="number" inputmode="numeric" min="1" max="10" data-key="sets" value="${ex.sets}">
+          <input type="number" inputmode="numeric" min="1" max="10" data-key="sets" value="${escapeHtml(ex.sets)}">
         </label>
         <label class="field">Poids défaut (kg)
-          <input type="number" inputmode="decimal" min="0" step="0.5" data-key="defaultWeight" value="${ex.defaultWeight}">
+          <input type="number" inputmode="decimal" min="0" step="0.5" data-key="defaultWeight" value="${escapeHtml(ex.defaultWeight)}">
         </label>
         <label class="field">Reps min
-          <input type="number" inputmode="numeric" min="1" max="100" data-key="repsMin" value="${ex.repsMin}">
+          <input type="number" inputmode="numeric" min="1" max="100" data-key="repsMin" value="${escapeHtml(ex.repsMin)}">
         </label>
         <label class="field">Reps max
-          <input type="number" inputmode="numeric" min="1" max="100" data-key="repsMax" value="${ex.repsMax}">
+          <input type="number" inputmode="numeric" min="1" max="100" data-key="repsMax" value="${escapeHtml(ex.repsMax)}">
         </label>
         <label class="field">Repos
           <select data-key="restSec">${restOptions(ex.restSec)}</select>
@@ -200,7 +200,7 @@ function renderAddForm() {
 
 function restOptions(selected) {
   const options = REST_OPTIONS.includes(selected) ? REST_OPTIONS : [...REST_OPTIONS, selected].sort((a, b) => a - b);
-  return options.map((s) => `<option value="${s}" ${s === selected ? 'selected' : ''}>${formatRest(s)}</option>`).join('');
+  return options.map((s) => `<option value="${escapeHtml(s)}" ${s === selected ? 'selected' : ''}>${formatRest(s)}</option>`).join('');
 }
 
 function toggleRow(key, label, hint, checked) {

@@ -8,7 +8,7 @@
  * la nouvelle version en attente, et l'app propose « Recharger » à l'utilisateur.
  */
 
-const CACHE_VERSION = '1.3.0';
+const CACHE_VERSION = '1.3.1';
 const CACHE_NAME = `suivi-muscu-${CACHE_VERSION}`;
 
 const PRECACHE = [
@@ -27,6 +27,7 @@ const PRECACHE = [
   './js/services/updater.js',
   './js/ui/updateBanner.js',
   './js/state/store.js',
+  './js/state/sanitize.js',
   './js/services/storage.js',
   './js/services/timer.js',
   './js/services/audio.js',
